@@ -1,0 +1,35 @@
+:root{--bg:#f6f7fb;--card:#fff;--accent:#2c7a7b;--muted:#666}
+*{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial}
+body{margin:0;background:var(--bg);color:#111}
+.hidden{display:none}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:linear-gradient(90deg,#fff,#f8fbfc);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.brand{font-weight:700;font-size:20px}
+.layout{display:flex;gap:16px;padding:16px}
+.menu-col{flex:1}
+.cart-col{width:320px;background:var(--card);padding:12px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.06);height:calc(100vh - 80px);overflow:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.card-item{background:var(--card);padding:8px;border-radius:8px;cursor:pointer;display:flex;flex-direction:column;gap:8px;align-items:center}
+.card-item img{width:100%;height:110px;object-fit:cover;border-radius:6px}
+.card-item .title{font-weight:600}
+.search-row{padding:8px 0}
+input,textarea,button{padding:8px;border-radius:6px;border:1px solid #ddd}
+button{background:var(--accent);color:#fff;border:none;cursor:pointer}
+button[disabled]{opacity:.5;cursor:default}
+.login-card{width:320px;padding:20px;margin:60px auto;background:var(--card);border-radius:10px;box-shadow:0 8px 40px rgba(0,0,0,.08);text-align:center}
+.screen{min-height:100vh}
+.layout .menu-col{background:transparent}
+.cart-summary{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.cart-actions{display:flex;gap:8px;margin-top:12px}
+.cart-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px dashed #eee}
+.admin-layout{display:flex;gap:16px;padding:16px}
+.admin-left{width:360px;background:var(--card);padding:12px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.04)}
+.admin-right{flex:1;background:var(--card);padding:12px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.04)}
+.form-actions{display:flex;gap:8px;margin-top:8px}
+.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.45)}
+.modal-content{background:#fff;padding:12px;border-radius:8px;max-width:90%;max-height:90%;overflow:auto;text-align:center}
+.modal-content img{max-width:100%;height:auto;border-radius:6px}
+.muted{color:var(--muted);font-size:13px}
+@media(max-width:900px){
+  .layout{flex-direction:column}
+  .cart-col{width:100%;height:auto}
+}

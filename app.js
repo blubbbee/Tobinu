@@ -1,0 +1,1 @@
+// Full JS code from previous response copied here

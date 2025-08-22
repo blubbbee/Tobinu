@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Tobinu POS - Kasir</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <!-- LOGIN -->
+  <div id="login-screen" class="screen">
+    <div class="card login-card">
+      <h1>Tobinu - Kasir</h1>
+      <input id="username" placeholder="Username" />
+      <input id="password" type="password" placeholder="Password" />
+      <button id="btnLogin">Login</button>
+      <p class="muted">Gunakan akun admin untuk akses penuh.</p>
+    </div>
+  </div>
+
+  <!-- KASIR -->
+  <div id="pos-screen" class="screen hidden">
+    <header class="topbar">
+      <div class="brand">Tobinu</div>
+      <div class="top-actions">
+        <button id="btnOpenAdmin">Admin</button>
+        <button id="btnExportJSON">Backup</button>
+        <button id="btnImportJSON">Restore</button>
+        <button id="btnLogout">Logout</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="menu-col">
+        <div class="search-row">
+          <input id="searchMenu" placeholder="Cari menu..." />
+        </div>
+        <div id="menuGrid" class="grid"></div>
+      </section>
+
+      <aside class="cart-col">
+        <h3>Keranjang</h3>
+        <div id="cartItems"></div>
+        <div class="cart-summary">
+          <div>Subtotal: <span id="subtotalTxt">0</span></div>
+          <div>Pajak (%) <input id="taxRate" type="number" value="0" min="0" /></div>
+          <div>Diskon (Rp) <input id="discountRp" type="number" value="0" min="0" /></div>
+          <div class="total">Total: <span id="totalTxt">0</span></div>
+        </div>
+        <div class="cart-actions">
+          <button id="btnClearCart">Kosongkan</button>
+          <button id="btnPay">Bayar</button>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- ADMIN MODAL (SINGLE PAGE) -->
+  <div id="admin-screen" class="screen hidden">
+    <header class="topbar">
+      <div class="brand">Admin - Tobinu</div>
+      <div class="top-actions">
+        <button id="btnBackToPOS">Kembali</button>
+      </div>
+    </header>
+
+    <main class="admin-layout">
+      <section class="admin-left">
+        <h3>Menu</h3>
+        <div class="admin-actions">
+          <button id="btnAddMenu">Tambah Menu</button>
+          <input id="uploadMenuImage" type="file" accept="image/*" style="display:none" />
+        </div>
+        <div id="adminMenuList"></div>
+      </section>
+
+      <section class="admin-right">
+        <h3>Form Menu</h3>
+        <div class="form">
+          <label>Nama</label>
+          <input id="menuName" />
+          <label>Harga (Rp)</label>
+          <input id="menuPrice" type="number" />
+          <label>Deskripsi</label>
+          <textarea id="menuDesc"></textarea>
+          <label>Gambar</label>
+          <div><img id="menuPreview" style="max-width:200px" /></div>
+          <div class="form-actions">
+            <button id="btnSaveMenu">Simpan</button>
+            <button id="btnCancelMenu">Batal</button>
+          </div>
+        </div>
+
+        <hr />
+        <h3>Laporan & Pengaturan</h3>
+        <button id="btnExportCSV">Export Laporan (CSV)</button>
+        <button id="btnClearAllData">Reset Semua Data</button>
+
+        <h4>Pengaturan Akun</h4>
+        <label>Ganti Password Admin</label>
+        <input id="newPass" type="password" placeholder="Password baru" />
+        <button id="btnChangePass">Ubah Password</button>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL GAMBAR PREVIEW -->
+  <div id="imgModal" class="modal hidden">
+    <div class="modal-content">
+      <img id="imgModalImg" />
+      <div class="modal-actions">
+        <button id="imgModalAdd">Tambah ke Keranjang</button>
+        <button id="imgModalClose">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- IMPORT JSON INPUT (hidden) -->
+  <input id="importFile" type="file" accept=".json" style="display:none" />
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
